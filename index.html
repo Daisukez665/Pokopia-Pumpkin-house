@@ -36,6 +36,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;bord
 ul,ol{padding-left:20px;margin:6px 0}p,li{color:#3a3b40}li{margin:3px 0}.note{font-size:13px;color:var(--mut)}
 canvas{width:100%;display:block;border-radius:10px;background:#eceae4}
 html[lang=en] .zh,html[lang=zh-CN] .en{display:none!important}
+/* 夜间模式 */
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#1e1e1e;--card:#2b2b2b;--line:#3d3d3d;--txt:#ededed;--mut:#ababab}
+p,li{color:#d6d6d6}
+.nav button,.btn,.dots span,.seg button{background:#3a3a3a}
+.btn.ok{background:var(--acc)}
+.tabs button.on,.btn.ok{color:#10240a}
+.seg button.on,.dots span.d{background:#2f4a25;color:#c9ecb6;border-color:#5d8a4a}
+select{background:#1e1e1e}
+.bar{background:#444}
+.grid{background:#3f3f3f}
+.c{background:#242424}.c.ctr{background:#303030}.c.ghost{background:rgba(255,255,255,.17)}
+.c.v5{box-shadow:inset 1px 0 0 #777}.c.h5{box-shadow:inset 0 1px 0 #777}.c.v5.h5{box-shadow:inset 1px 1px 0 #777}
+.c.R{background:var(--R)}.c.O{background:var(--O)}.c.G{background:var(--G)}.c.F{background:#d9c7a3}.c.K{background:#0c0c0c;outline-color:#999}
+.c.cutR{background:rgba(226,59,59,.3)}.c.cutO{background:rgba(243,154,60,.3)}
+.door{background:repeating-linear-gradient(45deg,#888 0 2px,#242424 2px 5px)!important}
+.sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+canvas{background:#242424}
+}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1><span class="zh">万圣节南瓜屋 · 建造教程</span><span class="en">Halloween Pumpkin House · Build Guide</span></h1>
 <div class="sub" id="msub"></div></div><button class="lang" id="lang">EN</button></div>
@@ -131,7 +150,7 @@ function mats(){const P=MODELS[M].pal,cnt={};let tot=0;
 // 3D preview
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.min(255,((n>>16)&255)*f)|0},${Math.min(255,((n>>8)&255)*f)|0},${Math.min(255,(n&255)*f)|0})`}
-function render(){const D=B(),Z=D.length,P=MODELS[M].pal;cx.fillStyle='#eceae4';cx.fillRect(0,0,cv.width,cv.height);
+function render(){const D=B(),Z=D.length,P=MODELS[M].pal;cx.clearRect(0,0,cv.width,cv.height);
  if(flat){// front elevation looking from +y after rotation
   const grid={};let z0=1e9,z1=-1,x0=1e9,x1=-1;
   for(let z=0;z<Z;z++)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=eff(z,r,c);if(e=='.'||e=='_')continue;let x=c,y=r;for(let k=0;k<rot;k++){const t=x;x=N-1-y;y=t}
