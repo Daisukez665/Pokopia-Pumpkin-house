@@ -2,7 +2,7 @@
 
 Pokopia 万圣节南瓜屋的逐层建造教程网页，中英双语。
 
-**网页地址：** https://daisukez665.github.io/Pumpkin-house/
+**网页地址：** https://daisukez665.github.io/Pokopia-Pumpkin-house/
 
 ## 功能
 
