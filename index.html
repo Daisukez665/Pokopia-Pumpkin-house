@@ -55,7 +55,23 @@ select{background:#1e1e1e}
 .sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 canvas{background:#242424}
 }
-</style></head><body><div class="wrap">
+</style><!-- 访问统计（GoatCounter）：只记页面和按钮名称，不记玩家名字、存档内容和网址参数 -->
+<script>
+window.goatcounter = { no_onload: true, allow_frame: true, path: () => location.pathname };
+const gcWait = [];
+let gcReady = false;
+function gcStart() {
+  const g = window.goatcounter, base = g.get_data;
+  g.get_data = (v) => { const d = base(v); delete d.q; return d; };
+  gcReady = true; g.count(); gcWait.splice(0).forEach((e) => g.count(e));
+}
+function track(name, title) {
+  const e = { path: name, title: title || name, event: true };
+  try { if (gcReady) window.goatcounter.count(e); else if (gcWait.length < 20) gcWait.push(e); } catch (_) {}
+}
+</script>
+<script data-goatcounter="https://daisuk.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="gcStart()"></script>
+</head><body><div class="wrap">
 <div class="top"><div><h1><span class="zh">万圣节南瓜屋 · 建造教程</span><span class="en">Halloween Pumpkin House · Build Guide</span></h1>
 <div class="sub" id="msub"></div></div><button class="lang" id="lang">EN</button></div>
 
@@ -190,10 +206,10 @@ document.getElementById('rotL').onclick=()=>{rot=(rot+3)%4;render()};document.ge
 document.getElementById('gh').onchange=draw;document.getElementById('hid').onchange=draw;
 document.getElementById('prev').onclick=()=>{if(cur>0){cur--;draw()}};document.getElementById('next').onclick=()=>{if(cur<NL()-1){cur++;draw()}};
 document.getElementById('dots').onclick=e=>{const i=e.target.dataset.i;if(i!=null){cur=+i;draw()}};
-document.getElementById('fin').onclick=()=>{st.done[cur]=!st.done[cur];save();if(st.done[cur]&&cur<NL()-1)cur++;draw()};
+document.getElementById('fin').onclick=()=>{st.done[cur]=!st.done[cur];if(st.done[cur])track('pumpkin-layer-done','南瓜屋：完成一层');save();if(st.done[cur]&&cur<NL()-1)cur++;draw()};
 document.getElementById('clr').onclick=()=>{delete st.marks[cur];save();draw()};
 document.getElementById('lang').onclick=()=>{LANG=LANG=='en'?'zh':'en';try{localStorage.setItem('fest_lang',LANG)}catch(e){};all()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['intro','body','mat'].forEach(id=>document.getElementById(id).hidden=id!=b.dataset.t)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.t=='body')track('pumpkin-layers','南瓜屋：打开分层图');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['intro','body','mat'].forEach(id=>document.getElementById(id).hidden=id!=b.dataset.t)});
 setModel('pumpkin');
 </script><!-- 返回主页按钮：只在单独打开这个页面时显示，在主页里打开时不显示 -->
 <a id="dz-home" href="https://daisukez665.github.io/" hidden
