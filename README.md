@@ -1,5 +1,9 @@
 # Halloween Pumpkin House Build Guide · 万圣节南瓜屋建造教程
 
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdaisukez665.github.io%2FPokopia-Pumpkin-house%2F&label=website)](https://daisukez665.github.io/Pokopia-Pumpkin-house/)
+[![pages-build-deployment](https://github.com/Daisukez665/Pokopia-Pumpkin-house/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/Daisukez665/Pokopia-Pumpkin-house/actions/workflows/pages/pages-build-deployment)
+[![Last commit](https://img.shields.io/github/last-commit/Daisukez665/Pokopia-Pumpkin-house)](https://github.com/Daisukez665/Pokopia-Pumpkin-house/commits/main)
+
 **Website · 网页地址：** https://daisukez665.github.io/Pokopia-Pumpkin-house/
 
 [English](#english) · [中文](#中文)
